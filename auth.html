@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso - KreaPOS Premium</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Outfit:wght@500;700;900&display=swap"
+        rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --bg-dark: #0f172a;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: white;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .mesh-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-image:
+                radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(139, 92, 246, 0.1) 0px, transparent 50%);
+        }
+
+        .glass-card {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 2.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            animation: slideUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        input {
+            background: rgba(15, 23, 42, 0.4) !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            color: white !important;
+            border-radius: 1rem !important;
+            transition: all 0.3s ease;
+        }
+
+        input:focus {
+            border-color: var(--primary) !important;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2) !important;
+            background: rgba(15, 23, 42, 0.6) !important;
+            outline: none;
+        }
+
+        .btn-premium {
+            background: var(--primary);
+            box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.4);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-premium:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.1);
+            box-shadow: 0 15px 30px -5px rgba(59, 130, 246, 0.5);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="mesh-bg"></div>
+
+    <div class="glass-card p-10 max-w-md w-full border-white/5 relative">
+        <div class="text-center mb-10">
+            <div
+                class="w-16 h-16 bg-blue-500/10 rounded-2xl flex items-center justify-center mx-auto mb-6 border border-blue-500/20 text-blue-400">
+                <i data-lucide="shield-check" class="w-8 h-8"></i>
+            </div>
+            <h1 id="form-title" class="text-3xl font-black text-white mb-2 tracking-tighter uppercase">Acceso <span
+                    class="text-blue-500">Seguro</span></h1>
+            <p id="form-desc" class="text-slate-400 text-sm font-medium">Gestiona tu negocio con poder.</p>
+        </div>
+
+        <form id="auth-form" class="space-y-6">
+            <div id="user-group" class="hidden">
+                <label class="block text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2 ml-1">Nombre de
+                    Usuario</label>
+                <input type="text" id="username" placeholder="Ej. AdminKrea"
+                    class="w-full px-5 py-4 text-sm font-semibold">
+            </div>
+
+            <div>
+                <label class="block text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2 ml-1">Correo
+                    Electrónico</label>
+                <input type="email" id="email" placeholder="tu@empresa.com" required
+                    class="w-full px-5 py-4 text-sm font-semibold">
+            </div>
+
+            <div>
+                <label
+                    class="block text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2 ml-1">Contraseña</label>
+                <input type="password" id="password" placeholder="••••••••" required
+                    class="w-full px-5 py-4 text-sm font-semibold">
+            </div>
+
+            <button type="submit" id="submit-btn"
+                class="btn-premium w-full py-5 text-white font-black rounded-2xl transition-all uppercase tracking-[0.2em] text-xs">
+                Iniciar Sesión
+            </button>
+        </form>
+
+        <div class="mt-8 text-center pt-6 border-t border-white/5">
+            <p class="text-xs font-semibold text-slate-500">
+                <span id="switch-text">¿No tienes cuenta?</span>
+                <button id="switch-action"
+                    class="text-blue-500 font-black ml-1 hover:underline underline-offset-4 transition-all">Regístrate</button>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        const authForm = document.getElementById('auth-form');
+        const switchAction = document.getElementById('switch-action');
+        const formTitle = document.getElementById('form-title');
+        const formDesc = document.getElementById('form-desc');
+        const submitBtn = document.getElementById('submit-btn');
+        const switchText = document.getElementById('switch-text');
+        const userGroup = document.getElementById('user-group');
+
+        let isLogin = true;
+
+        switchAction.addEventListener('click', () => {
+            isLogin = !isLogin;
+            formTitle.innerHTML = isLogin ? 'Acceso <span class="text-blue-500">Seguro</span>' : 'Crear <span class="text-blue-500">Cuenta</span>';
+            formDesc.textContent = isLogin ? 'Gestiona tu negocio con poder.' : 'Únete a la nueva generación de POS.';
+            submitBtn.textContent = isLogin ? 'Iniciar Sesión' : 'Comenzar Ahora';
+            switchText.textContent = isLogin ? '¿No tienes cuenta?' : '¿Ya tienes cuenta?';
+            switchAction.textContent = isLogin ? 'Regístrate' : 'Inicia Sesión';
+            userGroup.classList.toggle('hidden');
+        });
+
+        authForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            window.location.href = 'sistema.html';
+        });
+
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+    </script>
+</body>
+
+</html>
